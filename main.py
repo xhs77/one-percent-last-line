@@ -20,12 +20,17 @@ def validate(line: str) -> str:
     return line
 
 
-def main() -> None:
-    line = validate(load_line(Path(__file__).resolve().parent))
+def write_entry(line: str) -> Path:
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(line, encoding="utf-8")
-    print(f"wrote {len(line)} characters: {line}")
+    return out
+
+
+def main() -> None:
+    line = validate(load_line(Path(__file__).resolve().parent))
+    out = write_entry(line)
+    print(f"wrote {len(line)} characters to {out}: {line}")
 
 
 if __name__ == "__main__":
